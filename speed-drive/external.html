@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOUNTAIN DRIVE — AURORA ULTRA</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@1,300;1,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ─── CUSTOM CURSOR ─── -->
+    <div id="cur"></div>
+    <div id="cur-ring"></div>
+
+    <!-- ─── BG CANVAS ─── -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- ─── OVERLAYS ─── -->
+    <div class="grain"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- ─── TOPBAR ─── -->
+    <nav class="topbar">
+        <div class="logo">DRIVE<em>X</em>&nbsp;// AURORA</div>
+        <div class="nav" id="navBar">
+            <button class="nav-btn active" onclick="goTo(0)">Home</button>
+            <button class="nav-btn" onclick="goTo(1)">Routes</button>
+            <button class="nav-btn" onclick="goTo(2)">Gallery</button>
+            <button class="nav-btn" onclick="goTo(3)">Stats</button>
+            <button class="nav-btn" onclick="goTo(4)">Begin</button>
+            <div class="nav-active-bar" id="navBar_active"></div>
+        </div>
+        <div class="slide-counter"><span id="cur-slide-num">01</span> / 05</div>
+    </nav>
+
+    <!-- ─── SLIDES ─── -->
+    <div class="slides-container">
+
+        <!-- SLIDE 1: HERO -->
+        <div class="slide active" id="slide-1">
+            <div class="card glass-card" id="mainCard">
+                <div class="eyebrow">
+                    <div class="ey-line"></div>
+                    <div class="ey-text">Alpine Experience · Aurora Edition</div>
+                    <div class="ey-dot"></div>
+                </div>
+                <div class="title-wrap">
+                    <span class="title-line t1">MOUNTAIN</span>
+                    <span class="title-line t2">DRIVE</span>
+                    <span class="title-line t3">ULTRA</span>
+                </div>
+                <p class="tagline">Where neon auroras kiss frozen peaks,<br>and every hairpin writes a legend in light.
+                </p>
+                <div class="divider"></div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-num"><span id="s-elev">3842</span><span class="stat-unit">m</span></div>
+                        <div class="stat-lbl">Elevation</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num"><span id="s-dist">127</span><span class="stat-unit">km</span></div>
+                        <div class="stat-lbl">Route</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num"><span id="s-turns">48</span></div>
+                        <div class="stat-lbl">Hairpins</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num"><span>6.4</span><span class="stat-unit">h</span></div>
+                        <div class="stat-lbl">Drive Time</div>
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button class="btn-main" onclick="goTo(1)">EXPLORE ROUTES</button>
+                    <button class="btn-ghost" onclick="goTo(2)">
+                        <div class="play-ring">
+                            <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+                                <path d="M1 1L9 6L1 11V1Z" fill="rgba(0,255,231,.8)" stroke="rgba(0,255,231,.8)"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        View Gallery
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: ROUTES -->
+        <div class="slide" id="slide-2">
+            <div class="slide-header" style="width:100%;">
+                <div class="eyebrow" style="justify-content:center;">
+                    <div class="ey-line"></div>
+                    <div class="ey-text">Choose Your Path</div>
+                    <div class="ey-dot"></div>
+                </div>
+                <div class="slide-title">ALPINE ROUTES</div>
+                <div class="slide-sub">Three legendary drives. One unforgettable season.</div>
+            </div>
+            <div class="routes-grid">
+                <div class="route-card glass-card">
+                    <span class="route-icon">🏔️</span>
+                    <div class="route-name">STELVIO PASS</div>
+                    <div class="route-desc">The iconic serpentine road through the Italian Alps — 48 hairpin turns,
+                        2757m summit, infinite glory.</div>
+                    <div class="route-meta">
+                        <span class="route-tag tag-c1">2757m</span>
+                        <span class="route-tag tag-c3">127km</span>
+                        <span class="route-tag tag-c5">Expert</span>
+                    </div>
+                    <button class="route-select-btn" onclick="showToast('Stelvio Pass selected!')">SELECT ROUTE</button>
+                </div>
+                <div class="route-card glass-card">
+                    <span class="route-icon">⚡</span>
+                    <div class="route-name">TRANSFĂGĂRĂȘAN</div>
+                    <div class="route-desc">Romania's spine-tingling masterpiece. Cut through solid rock at 2042m — the
+                        road the gods built.</div>
+                    <div class="route-meta">
+                        <span class="route-tag tag-c2">2042m</span>
+                        <span class="route-tag tag-c4">151km</span>
+                        <span class="route-tag tag-c6">Advanced</span>
+                    </div>
+                    <button class="route-select-btn" onclick="showToast('Transfăgărășan selected!')">SELECT
+                        ROUTE</button>
+                </div>
+                <div class="route-card glass-card">
+                    <span class="route-icon">🌌</span>
+                    <div class="route-name">GROSSGLOCKNER</div>
+                    <div class="route-desc">Austria's high alpine road — glacier views, 36 hairpins, and the raw power
+                        of the Eastern Alps.</div>
+                    <div class="route-meta">
+                        <span class="route-tag tag-c4">2504m</span>
+                        <span class="route-tag tag-c1">48km</span>
+                        <span class="route-tag tag-c2">Extreme</span>
+                    </div>
+                    <button class="route-select-btn" onclick="showToast('Grossglockner selected!')">SELECT
+                        ROUTE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: GALLERY -->
+        <div class="slide" id="slide-3">
+            <div style="width:100%;max-width:1100px;margin:0 auto;">
+                <div class="slide-header" style="width:100%;text-align:left;margin-bottom:28px;">
+                    <div class="eyebrow">
+                        <div class="ey-line"></div>
+                        <div class="ey-text">Visual Chronicle</div>
+                        <div class="ey-dot"></div>
+                    </div>
+                    <div class="slide-title">GALLERY</div>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <canvas class="gallery-canvas" id="gc1"></canvas>
+                        <div class="gallery-overlay"></div>
+                        <div class="gallery-num">01</div>
+                        <div class="gallery-label">Summit at Dawn<span>Stelvio · 2757m</span></div>
+                    </div>
+                    <div class="gallery-item">
+                        <canvas class="gallery-canvas" id="gc2"></canvas>
+                        <div class="gallery-overlay"></div>
+                        <div class="gallery-num">02</div>
+                        <div class="gallery-label">Hairpin 28<span>Transfăgărășan</span></div>
+                    </div>
+                    <div class="gallery-item">
+                        <canvas class="gallery-canvas" id="gc3"></canvas>
+                        <div class="gallery-overlay"></div>
+                        <div class="gallery-num">03</div>
+                        <div class="gallery-label">Glacier Vista<span>Grossglockner</span></div>
+                    </div>
+                    <div class="gallery-item">
+                        <canvas class="gallery-canvas" id="gc4"></canvas>
+                        <div class="gallery-overlay"></div>
+                        <div class="gallery-num">04</div>
+                        <div class="gallery-label">Aurora Night<span>Northern Alps</span></div>
+                    </div>
+                    <div class="gallery-item">
+                        <canvas class="gallery-canvas" id="gc5"></canvas>
+                        <div class="gallery-overlay"></div>
+                        <div class="gallery-num">05</div>
+                        <div class="gallery-label">Road to Infinity<span>Open Route</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: STATS -->
+        <div class="slide" id="slide-4">
+            <div style="width:100%;">
+                <div class="slide-header" style="width:100%;text-align:left;margin-bottom:32px;">
+                    <div class="eyebrow">
+                        <div class="ey-line"></div>
+                        <div class="ey-text">Mission Data</div>
+                        <div class="ey-dot"></div>
+                    </div>
+                    <div class="slide-title">TELEMETRY</div>
+                </div>
+                <div class="telem-layout">
+                    <div class="telem-left">
+                        <div class="big-stat-card glass-card">
+                            <div class="big-num"><span id="anim-elev">0</span><span class="big-unit">m</span></div>
+                            <div class="big-lbl">Peak Elevation</div>
+                            <div class="big-desc">Highest altitude recorded across all three alpine routes in the Aurora
+                                Season.</div>
+                            <div class="progress-item">
+                                <div class="prog-label">Elevation Progress<span id="elev-pct">0%</span></div>
+                                <div class="prog-track">
+                                    <div class="prog-bar pb1" id="pb1" style="width:0%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="prog-label">Route Completion<span id="route-pct">0%</span></div>
+                                <div class="prog-track">
+                                    <div class="prog-bar pb2" id="pb2" style="width:0%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="prog-label">Difficulty Rating<span id="diff-pct">0%</span></div>
+                                <div class="prog-track">
+                                    <div class="prog-bar pb3" id="pb3" style="width:0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="telem-right">
+                        <div class="metric-card glass-card">
+                            <div class="metric-row">
+                                <div class="metric-icon c1">⚡</div>
+                                <div>
+                                    <div class="metric-val"><span id="am-speed">0</span><em>km/h</em></div>
+                                    <div class="metric-key">Peak Speed</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <div class="metric-row">
+                                <div class="metric-icon c2">🌡️</div>
+                                <div>
+                                    <div class="metric-val"><span id="am-temp">0</span><em>°C</em></div>
+                                    <div class="metric-key">Min Temperature</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <div class="metric-row">
+                                <div class="metric-icon c3">🏎️</div>
+                                <div>
+                                    <div class="metric-val"><span id="am-laps">0</span><em>turns</em></div>
+                                    <div class="metric-key">Total Hairpins</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <div class="metric-row">
+                                <div class="metric-icon c4">🛰️</div>
+                                <div>
+                                    <div class="metric-val"><span id="am-km">0</span><em>km</em></div>
+                                    <div class="metric-key">Total Distance</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: BEGIN JOURNEY -->
+        <div class="slide" id="slide-5">
+            <div class="final-content">
+                <div class="final-pre">// Ready to Launch — Aurora Season IV</div>
+                <div class="final-title">BEGIN YOUR<br>JOURNEY</div>
+                <p class="final-italic">Every mountain road holds a story. It's time to write yours across the peaks.
+                </p>
+                <div class="form-row">
+                    <input class="form-input" type="text" placeholder="Your Name" />
+                    <input class="form-input" type="email" placeholder="Email Address" />
+                </div>
+                <div class="form-row">
+                    <select class="form-select">
+                        <option>Select Route →</option>
+                        <option>Stelvio Pass — Italy</option>
+                        <option>Transfăgărășan — Romania</option>
+                        <option>Grossglockner — Austria</option>
+                    </select>
+                    <select class="form-select">
+                        <option>Vehicle Class →</option>
+                        <option>GT Supercar</option>
+                        <option>Sports Tourer</option>
+                        <option>Motorcycle</option>
+                    </select>
+                </div>
+                <button class="btn-launch" onclick="launchJourney()">⟶ &nbsp; LAUNCH JOURNEY &nbsp; ⟵</button>
+                <div class="social-row">
+                    <div class="social-icon">𝕏</div>
+                    <div class="social-icon">📸</div>
+                    <div class="social-icon">▶</div>
+                    <div class="social-icon">in</div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /slides-container -->
+
+    <!-- ─── SPEEDOMETER ─── -->
+    <div id="speedo-wrap">
+        <svg id="speedo-svg" viewBox="0 0 130 130">
+            <defs>
+                <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#b429f9" />
+                    <stop offset="50%" stop-color="#ff2d78" />
+                    <stop offset="100%" stop-color="#00ffe7" />
+                </linearGradient>
+                <filter id="glow2">
+                    <feGaussianBlur stdDeviation="3" result="b" />
+                    <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+            </defs>
+            <circle cx="65" cy="65" r="58" fill="rgba(3,5,15,0.8)" stroke="rgba(0,255,231,.07)" stroke-width="1" />
+            <g id="sp-ticks"></g>
+            <circle cx="65" cy="65" r="54" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="5"
+                stroke-dasharray="226 340" stroke-dashoffset="90" transform="rotate(-210 65 65)" />
+            <circle id="sp-arc" cx="65" cy="65" r="54" fill="none" stroke="url(#arcGrad)" stroke-width="5"
+                stroke-linecap="round" stroke-dasharray="0 340" stroke-dashoffset="90" transform="rotate(-210 65 65)"
+                style="transition:stroke-dasharray .5s ease" filter="url(#glow2)" />
+            <line id="sp-needle" x1="65" y1="65" x2="65" y2="19" stroke="#ff2d78" stroke-width="2.5"
+                stroke-linecap="round" transform="rotate(-210 65 65)"
+                style="transform-origin:65px 65px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)" />
+            <circle cx="65" cy="65" r="5" fill="#b429f9" filter="url(#glow2)" />
+            <circle cx="65" cy="65" r="2.5" fill="#fff" />
+            <text x="65" y="87" text-anchor="middle" font-family="Orbitron" font-size="20" fill="#fff"
+                id="sp-val">0</text>
+            <text x="65" y="97" text-anchor="middle" font-family="Rajdhani" font-size="7" fill="rgba(0,255,231,.35)"
+                letter-spacing="3">KM / H</text>
+        </svg>
+    </div>
+
+    <!-- ─── DOT NAV ─── -->
+    <div class="dot-nav" id="dotNav"></div>
+
+    <!-- ─── ARROWS ─── -->
+    <button class="arrow-btn" id="btn-prev" onclick="prevSlide()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </button>
+    <button class="arrow-btn" id="btn-next" onclick="nextSlide()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <!-- ─── COORD ─── -->
+    <div class="coord">
+        <strong>46°22'N</strong>&nbsp;11°49'E<br>
+        <span id="live-time"></span>
+    </div>
+
+    <!-- ─── PROGRESS ─── -->
+    <div class="prog-bottom">
+        <div class="prog-fill" id="prog-fill"></div>
+    </div>
+
+    <!-- ─── TOAST ─── -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
